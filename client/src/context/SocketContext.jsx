@@ -4,23 +4,34 @@ import useAuthStore from './authStore'
 
 const SocketContext = createContext(null)
 
-export const SocketProvider = ({ children }) => {
+export function SocketProvider({ children }) {
   const socketRef = useRef(null)
   const { token } = useAuthStore()
 
   useEffect(() => {
-    socketRef.current = io('/', {
-      auth: { token },
-      transports: ['websocket'],
-      reconnectionDelay: 1000,
-      reconnectionAttempts: 5,
-    })
+    // Only attempt connection — never throw even if server is offline
+    try {
+      socketRef.current = io(window.location.origin, {
+        auth: { token: token || '' },
+        transports: ['websocket', 'polling'],
+        reconnectionDelay: 2000,
+        reconnectionAttempts: 3,
+        timeout: 5000,
+      })
 
-    socketRef.current.on('connect', () => console.log('🔌 Socket connected'))
-    socketRef.current.on('disconnect', (r) => console.log('🔌 Socket disconnected:', r))
+      socketRef.current.on('connect', () =>
+        console.log('%c🔌 Socket connected', 'color:#3b82f6')
+      )
+      socketRef.current.on('connect_error', (err) =>
+        // Silently log — app works fine without real-time
+        console.warn('Socket offline (backend not running):', err.message)
+      )
+    } catch (err) {
+      console.warn('Socket init failed:', err.message)
+    }
 
     return () => {
-      socketRef.current?.disconnect()
+      try { socketRef.current?.disconnect() } catch {}
     }
   }, [token])
 

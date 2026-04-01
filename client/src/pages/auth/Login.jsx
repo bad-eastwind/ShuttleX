@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FiBus, FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight } from 'react-icons/fi'
+import { FiTruck, FiMail, FiLock, FiEye, FiEyeOff, FiArrowRight } from 'react-icons/fi'
 import toast from 'react-hot-toast'
 import useAuthStore from '../../context/authStore'
 
@@ -33,7 +33,7 @@ export default function Login() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl bg-grad-neon flex items-center justify-center shadow-glow-blue animate-float">
-              <FiBus className="text-white text-xl" />
+              <FiTruck className="text-white text-xl" />
             </div>
             <span className="font-display font-bold text-2xl">ShuttleX</span>
           </Link>

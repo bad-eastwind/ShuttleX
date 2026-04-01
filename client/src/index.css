@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-void text-white font-body antialiased;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,92,246,0.08) 0%, transparent 50%),
+                #03040a;
+    min-height: 100vh;
+  }
+
+  ::selection { background: rgba(59,130,246,0.3); color: white; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-white/10 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-white/20; }
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  .glass-hover {
+    @apply glass transition-all duration-300;
+  }
+  .glass-hover:hover {
+    @apply bg-white/[0.07] border-white/[0.14];
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply relative overflow-hidden font-display font-semibold text-sm px-6 py-3 rounded-xl
+           bg-grad-neon text-white transition-all duration-200
+           hover:shadow-glow-blue hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply font-display font-medium text-sm px-6 py-3 rounded-xl
+           border border-white/15 bg-white/[0.06] text-white/80
+           hover:bg-white/10 hover:border-white/25 hover:text-white
+           transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply font-display font-medium text-sm px-4 py-2 rounded-lg
+           text-white/60 hover:text-white hover:bg-white/[0.06]
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply font-display font-semibold text-sm px-6 py-3 rounded-xl
+           bg-grad-danger text-white transition-all duration-200
+           hover:opacity-90 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-white/[0.05] border border-white/10 rounded-xl
+           px-4 py-3 text-white placeholder-white/30 text-sm font-body
+           focus:outline-none focus:border-blue-500/50 focus:bg-white/[0.08]
+           transition-all duration-200;
+  }
+
+  .input-label {
+    @apply block text-xs font-display font-semibold text-white/50 uppercase tracking-wider mb-2;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-display font-semibold;
+  }
+  .badge-blue   { @apply badge bg-blue-500/20 text-blue-300 border border-blue-500/20; }
+  .badge-green  { @apply badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/20; }
+  .badge-yellow { @apply badge bg-yellow-500/20 text-yellow-300 border border-yellow-500/20; }
+  .badge-red    { @apply badge bg-red-500/20 text-red-300 border border-red-500/20; }
+  .badge-violet { @apply badge bg-violet-500/20 text-violet-300 border border-violet-500/20; }
+
+  /* Neon divider */
+  .neon-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), rgba(139,92,246,0.4), transparent);
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass p-5 flex flex-col gap-1;
+  }
+
+  /* Page title */
+  .page-title {
+    @apply font-display font-bold text-3xl md:text-4xl tracking-tight;
+  }
+
+  /* Loading shimmer */
+  .shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-xl;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-grad-neon;
+  }
+  .text-gradient-success {
+    @apply bg-clip-text text-transparent bg-grad-success;
+  }
+}
+
+/* Animated background orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  animation: float 8s ease-in-out infinite;
+}
+.bg-orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation: float 10s ease-in-out infinite reverse;
+}

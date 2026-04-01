@@ -772,4 +772,4 @@ MIT — Free to use, modify, and distribute.
 
 ---
 
-Built with ❤️ — ShuttleX
+Built with ❤️ by Eastwind

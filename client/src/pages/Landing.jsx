@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FiBus, FiSearch, FiMapPin, FiCalendar, FiUsers, FiStar, FiShield, FiZap, FiArrowRight } from 'react-icons/fi'
+import { FiTruck, FiSearch, FiMapPin, FiCalendar, FiUsers, FiStar, FiShield, FiZap, FiArrowRight } from 'react-icons/fi'
 
 const fade = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0 } }
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
@@ -35,7 +35,7 @@ export default function Landing() {
       <nav className="relative z-20 flex items-center justify-between px-6 md:px-12 py-5">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-grad-neon flex items-center justify-center shadow-glow-blue animate-float">
-            <FiBus className="text-white text-lg" />
+            <FiTruck className="text-white text-lg" />
           </div>
           <span className="font-display font-bold text-xl tracking-tight">ShuttleX</span>
         </div>

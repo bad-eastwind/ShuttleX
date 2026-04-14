@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import useAuthStore from '../../context/authStore'
 import {
-  FiBus, FiSearch, FiCalendar, FiMap, FiTruck, FiDollarSign,
+  FiTruck, FiSearch, FiCalendar, FiMap, FiTruck, FiDollarSign,
   FiUsers, FiShield, FiBarChart2, FiUser, FiLogOut, FiMenu, FiX,
   FiHome, FiList
 } from 'react-icons/fi'
@@ -49,7 +49,7 @@ export default function AppLayout() {
       <div className="p-6 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-grad-neon flex items-center justify-center shadow-glow-blue">
-            <FiBus className="text-white text-lg" />
+            <FiTruck className="text-white text-lg" />
           </div>
           <span className="font-display font-bold text-xl tracking-tight">ShuttleX</span>
         </div>
@@ -141,7 +141,7 @@ export default function AppLayout() {
           </button>
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-grad-neon flex items-center justify-center">
-              <FiBus className="text-white text-sm" />
+              <FiTruck className="text-white text-sm" />
             </div>
             <span className="font-display font-bold text-lg">ShuttleX</span>
           </div>
